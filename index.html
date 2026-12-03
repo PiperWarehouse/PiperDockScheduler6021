@@ -597,8 +597,8 @@ const ROOT = 'dockSchedule/6021';
 // Build stamp — BUMP THIS STRING ON EVERY DEPLOY (e.g. add -2, -3, or a new date). It shows in the
 // header and is readable in the console as APP_VERSION, so you can tell at a glance which build any
 // device is running. An old build won't have the header chip at all, which itself flags a stale tab.
-const APP_VERSION = 'v2026.08.07-176';   // human-readable; shown in the header chip
-const APP_BUILD   = 20260807176;       // MONOTONIC build number — MUST strictly increase every deploy; drives the auto-update
+const APP_VERSION = 'v2026.08.07-177';   // human-readable; shown in the header chip
+const APP_BUILD   = 20260807177;       // MONOTONIC build number — MUST strictly increase every deploy; drives the auto-update
 
 // ─── STATE ─────────────────────────────────────────────────────────────
 const state = {
@@ -7617,7 +7617,8 @@ const SC_TONS_ALIASES = {
   'TWIN RIVERS':'TWIN', 'MAXXON':'MAX', 'NEXUS':'NEX', 'SMURFIT WESTROCK':'WRK', 'SMURFIT':'WRK',
   'CATALYST':'CAT', 'NORCROSS':'NOR', 'NORCROSS XDK':'NOR', 'COVINGTON':'COV', 'COVINGTON XDK':'COV',
   'SCI GAMES':'SG', 'CONWAY':'CON', 'LANET':'LAN', 'LANET - VALLEY':'LAN', 'DOMTAR':'DOM',
-  'IPG TONS':'IPG', 'IPG BUND':'IPGB', 'IPG BUNDLES':'IPGB', 'IPG PLTS':'IPGP', 'IPG PALL':'IPGP', 'IPG PALLETS':'IPGP'
+  'IPG TONS':'IPG', 'IPG BUND':'IPGB', 'IPG BUNDLES':'IPGB', 'IPG PLTS':'IPGP', 'IPG PALL':'IPGP', 'IPG PALLETS':'IPGP',
+  'ELECTROLIT':'ELEC', 'ELEC PLTS':'ELEC', 'ELEC PALLETS':'ELEC', 'ELECTROLIT PLTS':'ELEC', 'ELEC PALL':'ELEC'
 };
 const SC_MONTH_NAMES = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
 
@@ -8258,6 +8259,7 @@ const SC_GROUPS_6021 = [
   {key:'WRK',  label:'SMURFIT WESTROCK'},
   {key:'CAT',  label:'CATALYST'},
   {key:'DOM',  label:'DOMTAR'},
+  {key:'ELEC', label:'ELECTROLIT'},
   {key:'UPM',  label:'UPM'},
   {key:'TWIN', label:'TWIN RIVERS'},
   {key:'IPG',  label:'IPG'},
@@ -8275,6 +8277,7 @@ const SC_TONS_6021 = [
   { key:'WRK',  label:'WRK' },
   { key:'CAT',  label:'CAT' },
   { key:'DOM',  label:'DOM' },
+  { key:'ELEC', label:'ELEC PLTS', noTotal:true },
   { key:'UPM',  label:'UPM' },
   { key:'TWIN', label:'TWIN' },
   { key:'IPG',  label:'IPG TONS' },
@@ -8313,6 +8316,7 @@ function scoreGroup(customer){
   if (c.indexOf('WRK')>-1) return 'WRK';                         // explicit WRK bookings are always Smurfit
   if (c.indexOf('CATALYST')>-1) return 'CAT';
   if (c.indexOf('DOMTAR')>-1 || iconForCustomer('ob', c)==='DOMTAR')   return 'DOM';
+  if (c.indexOf('ELECTROLIT')>-1) return 'ELEC';
   if (c.indexOf('MAXXON')>-1)   return 'MAX';
   if (c.indexOf('TWIN')>-1)     return 'TWIN';
   if (c.indexOf('IPG')>-1)      return 'IPG';   // check IPG before IP (IPG contains "IP")
